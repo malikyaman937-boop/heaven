@@ -1,0 +1,9 @@
+Options -Indexes
+DirectoryIndex index.php
+<FilesMatch "(?i)\.(sql|md|ini|log|env|bak|sh)$">
+  Require all denied
+</FilesMatch>
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^(database|config|includes)(/|$) - [F,L]
+</IfModule>
